@@ -23,6 +23,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 @Tag("characterization")
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "spring.datasource.url=jdbc:h2:mem:characterization;DB_CLOSE_DELAY=-1")
+        properties = {
+                "spring.datasource.url=jdbc:h2:mem:characterization;DB_CLOSE_DELAY=-1",
+                // springdoc is test-scoped; pin OpenAPI 3.0 output (2.10.x defaults to 3.1)
+                "springdoc.api-docs.version=openapi_3_0"
+        })
 public @interface CharacterizationSpringBootTest {
 }
